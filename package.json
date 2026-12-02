@@ -1,0 +1,187 @@
+{
+  "name": "iso-reader",
+  "displayName": "ISO Reader",
+  "description": "Decode ISO identifiers, dates, coordinates, and Unicode in the editor.",
+  "publisher": "Abstergo",
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "vscode": "^1.146.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Abstergo2003/ISO-Reader-VSCE.git",
+    "directory": "iso-reader-vsce"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "icon": "icon.png",
+  "main": "./out/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "ISO Reader",
+      "properties": {
+        "isoReader.codeLens.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show inline decodings for recognized ISO values."
+        },
+        "isoReader.codeLens.standards.iso8601": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show CodeLens for ISO 8601 dates, times, and durations."
+        },
+        "isoReader.codeLens.standards.iso3166-1": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show CodeLens for ISO 3166-1 country identifiers (alpha-2, alpha-3, and numeric)."
+        },
+        "isoReader.codeLens.standards.iso3166-2": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show CodeLens for ISO 3166-2 subdivisions such as states, provinces, and regions."
+        },
+        "isoReader.codeLens.standards.iso639-1": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show CodeLens for ISO 639-1 two-letter language identifiers."
+        },
+        "isoReader.codeLens.standards.iso639-2-b": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show CodeLens for ISO 639-2/B bibliographic language identifiers."
+        },
+        "isoReader.codeLens.standards.iso639-2-t": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show CodeLens for ISO 639-2/T terminologic language identifiers."
+        },
+        "isoReader.codeLens.standards.iso639-3": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show CodeLens for ISO 639-3 three-letter language identifiers."
+        },
+        "isoReader.codeLens.standards.iso4217": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show CodeLens for ISO 4217 currency names and conversions."
+        },
+        "isoReader.codeLens.standards.iso6709": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show CodeLens for ISO 6709 geographic coordinates."
+        },
+        "isoReader.codeLens.standards.unicode": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show CodeLens for Unicode character names, code points, and rendered glyphs."
+        },
+        "isoReader.hover.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show decoding details when hovering over recognized ISO values."
+        },
+        "isoReader.hover.standards.iso8601": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show hover explanations for ISO 8601 dates, times, and durations."
+        },
+        "isoReader.hover.standards.iso3166-1": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show hover explanations for ISO 3166-1 country identifiers (alpha-2, alpha-3, and numeric)."
+        },
+        "isoReader.hover.standards.iso3166-2": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show hover explanations for ISO 3166-2 subdivisions such as states, provinces, and regions."
+        },
+        "isoReader.hover.standards.iso639-1": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show hover explanations for ISO 639-1 two-letter language identifiers."
+        },
+        "isoReader.hover.standards.iso639-2-b": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show hover explanations for ISO 639-2/B bibliographic language identifiers."
+        },
+        "isoReader.hover.standards.iso639-2-t": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show hover explanations for ISO 639-2/T terminologic language identifiers."
+        },
+        "isoReader.hover.standards.iso639-3": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show hover explanations for ISO 639-3 three-letter language identifiers."
+        },
+        "isoReader.hover.standards.iso4217": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show hover explanations for ISO 4217 currency names and conversions."
+        },
+        "isoReader.hover.standards.iso6709": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show hover explanations for ISO 6709 geographic coordinates."
+        },
+        "isoReader.hover.standards.unicode": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show hover explanations for Unicode character names, code points, and rendered glyphs."
+        },
+        "isoReader.currency.targetCurrency": {
+          "type": "string",
+          "default": "USD",
+          "pattern": "^[A-Za-z]{3}$",
+          "description": "Three-letter currency code to convert recognized currencies into, using current ECB reference rates."
+        },
+        "isoReader.time.timeZone": {
+          "type": "string",
+          "default": "local",
+          "description": "Time zone for ISO 8601 time explanations. Use 'local' or an IANA time zone such as 'Europe/Warsaw'."
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "iso-reader.showDetails",
+        "title": "Show ISO decoding details"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.146.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "24.x",
+    "typescript-eslint": "^8.61.1",
+    "eslint": "^10.5.0",
+    "typescript": "^6.0.3",
+    "@vscode/test-cli": "^0.0.15",
+    "@vscode/test-electron": "^3.0.0"
+  },
+  "dependencies": {
+    "currency-codes": "^2.2.0",
+    "i18n-iso-countries": "^7.14.0",
+    "iso-3166-2": "^1.0.0",
+    "iso-639-3": "^3.0.1",
+    "unicode-name": "^1.2.1"
+  },
+  "overrides": {
+    "diff": "^8.0.4",
+    "serialize-javascript": "^7.0.6"
+  }
+}
